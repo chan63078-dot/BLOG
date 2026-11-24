@@ -124,7 +124,7 @@ export function checkPost(post, { minChars = 1500, minImages = 5, maxTitle = 0 }
   if (post.plainLength < minChars) problems.push(`본문이 ${post.plainLength}자로 ${minChars}자보다 짧습니다.`);
   if (post.plainLength > 3000) problems.push(`본문이 ${post.plainLength}자로 너무 깁니다 (2,500자 안팎).`);
   if (headings < 4 || headings > 6) problems.push(`소제목(##)이 ${headings}개입니다. 4~6개여야 합니다.`);
-  if (/koreait-daegu\.com|https?:\/\//i.test(post.body)) problems.push('본문에 링크가 있습니다. 링크를 빼야 합니다.');
+  if (/koreaisacademy\.com|koreait-daegu\.com|https?:\/\//i.test(post.body)) problems.push('본문에 링크가 있습니다. 링크를 빼야 합니다.');
   if (/\[이미지 위치/.test(post.body)) problems.push('이미지 자리 표시가 있습니다.');
   if (/^>\s/m.test(post.body)) problems.push('인용구(>)가 있습니다.');
   if (post.body.split('\n').some((l) => /^\|.+\|\s*$/.test(l) && l.split('|').length - 2 > 2)) {
