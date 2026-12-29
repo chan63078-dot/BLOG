@@ -111,6 +111,7 @@ const BANNED = [
   ['최고', /최고/],
   ['무조건', /무조건/],
   ['100%', /100\s*%/],
+  ['우수훈련기관', /우수\s*훈련\s*기관/],
 ];
 
 // CLAUDE.md 규칙 중 기계적으로 확인할 수 있는 것을 점검한다. 문제 목록을 돌려준다.
@@ -132,7 +133,7 @@ export function checkPost(post, { minChars = 1500, minImages = 5, maxTitle = 0 }
   }
   if (/\p{Extended_Pictographic}/u.test(post.body)) problems.push('본문에 이모지가 있습니다.');
   if (post.tags.length < 5) problems.push(`태그가 ${post.tags.length}개입니다. 8~10개를 넣어야 합니다.`);
-  const banned = BANNED.filter(([, re]) => re.test(post.title) || re.test(post.body)).map(([word]) => word);
+  const banned = BANNED.filter(([, re]) => re.test(post.title) || re.test(post.body) || re.test(post.tags.join(' '))).map(([word]) => word);
   if (banned.length) problems.push(`금칙어가 있습니다: ${banned.join(', ')}. 다른 표현으로 바꿔야 합니다.`);
   // CLAUDE.md 7장: 제목 길이 (티스토리는 TISTORY.md 기준이라 maxTitle을 넘겨 끈다)
   if (maxTitle && post.title.length > maxTitle) {
